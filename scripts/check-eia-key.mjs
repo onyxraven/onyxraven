@@ -29,7 +29,19 @@ if (details) {
   console.log(`Node ${process.version}; proxy variables set: ${proxyVars.join(', ') || 'none'}`);
 }
 const fetchOptions = () => ({ redirect: 'manual', signal: AbortSignal.timeout(15_000) });
-const probes = [
+const minimal = new URL(url);
+minimal.searchParams.delete('sort[0][column]');
+minimal.searchParams.delete('sort[0][direction]');
+const literal = new URL(`${minimal.href}&sort[0][column]=period&sort[0][direction]=desc`);
+const keyOnly = new URL(minimal);
+keyOnly.searchParams.delete('length');
+
+const probes = process.argv.includes('--compare-query') ? [
+  ['Encoded sort brackets (original)', () => fetch(url, fetchOptions())],
+  ['Literal sort brackets (like curl)', () => fetch(literal, fetchOptions())],
+  ['Key and length only', () => fetch(minimal, fetchOptions())],
+  ['Key only', () => fetch(keyOnly, fetchOptions())]
+] : [
   ['Node fetch (default)', () => fetch(url, fetchOptions())],
   ['Node fetch (named User-Agent)', () => fetch(url, { ...fetchOptions(), headers: userAgent })],
   ['Node HTTPS (named User-Agent)', () => new Promise((resolve, reject) => {
