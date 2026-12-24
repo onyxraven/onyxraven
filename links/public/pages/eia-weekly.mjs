@@ -41,6 +41,18 @@ export async function fetchSeries(id, apiKey, baseUrl = 'https://api.eia.gov') {
   } catch {
     throw new Error(`${id}: request failed`);
   }
+  if (response.status === 403) {
+    const body = await response.json().catch(() => undefined);
+    const code = body?.error?.code;
+    // Only report known codes; upstream errors can echo the request or key.
+    const knownCodes = [
+      'API_KEY_MISSING', 'API_KEY_INVALID', 'API_KEY_DISABLED',
+      'API_KEY_UNAUTHORIZED', 'API_KEY_UNVERIFIED'
+    ];
+    let detail = body === undefined ? 'non-JSON response' : 'no recognized EIA error code';
+    if (knownCodes.includes(code)) detail = code;
+    throw new Error(`${id}: HTTP 403 (${detail})`);
+  }
   if (!response.ok) throw new Error(`${id}: HTTP ${response.status}`);
 
   const body = await response.json().catch(() => null);

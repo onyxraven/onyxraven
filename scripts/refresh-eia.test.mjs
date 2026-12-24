@@ -36,3 +36,20 @@ test('does not surface a secret-bearing URL on request failures', async t => {
   assert.equal(url.searchParams.get('length'), '120');
   assert.equal(options.redirect, 'error');
 });
+
+test('reports known 403 codes without echoing upstream messages or unknown codes', async t => {
+  const known = { error: { code: 'API_KEY_UNAUTHORIZED', message: 'test-secret' } };
+  const unknown = { error: { code: 'test-secret' } };
+  const cases = [
+    [Response.json(known, { status: 403 }), 'API_KEY_UNAUTHORIZED'],
+    [Response.json(unknown, { status: 403 }), 'no recognized EIA error code'],
+    [new Response('<html>test-secret</html>', { status: 403 }), 'non-JSON response']
+  ];
+  const fetchMock = t.mock.method(globalThis, 'fetch');
+  for (const [response, detail] of cases) {
+    fetchMock.mock.mockImplementationOnce(async () => response);
+    await assert.rejects(fetchSeries(stocks.id, 'test-secret'), {
+      message: `${stocks.id}: HTTP 403 (${detail})`
+    });
+  }
+});

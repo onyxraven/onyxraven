@@ -23,4 +23,9 @@ from `links/public/pages/`. The fetch script is in `scripts/`, and the key is
 only passed to its Actions step. Serve `links/public/` over HTTP for a local
 preview; the browser loads a JavaScript module and a JSON asset.
 
+If EIA returns HTTP 403, check the parenthesized detail in the fetch step's
+log. A recognized `API_KEY_*` code is the gateway's reported reason. A
+non-JSON response or an unrecognized code does not establish a key problem.
+Share the status and code, not the API key or full request URL.
+
 Run the fetch/validation tests with `node --test scripts/refresh-eia.test.mjs`.
