@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
 import { test } from 'node:test';
 import { EIA_SERIES, completeWeeks, fetchSeries } from '../links/public/pages/eia-weekly.mjs';
+import { requestEiaWithCurl } from './eia-curl.mjs';
 
 const stocks = EIA_SERIES.find(series => series.target === 'comm');
 const retail = EIA_SERIES.find(series => series.target === 'gas.us');
@@ -32,7 +34,39 @@ test('does not surface a secret-bearing URL on request failures', async t => {
   await assert.rejects(fetchSeries(stocks.id, 'test-secret'), { message: `${stocks.id}: request failed` });
   assert.equal(fetchMock.mock.callCount(), 1);
   const [url, options] = fetchMock.mock.calls[0].arguments;
-  assert.equal(url.searchParams.get('api_key'), 'test-secret');
-  assert.equal(url.searchParams.get('length'), '120');
+  assert.equal(url.search, '?api_key=test-secret');
   assert.equal(options.redirect, 'error');
+});
+
+test('curl sends the key only on stdin and keeps literal sort brackets', async t => {
+  const mock = t.mock.method(childProcess, 'spawnSync', () => ({
+    status: 0,
+    stdout: '{"response":{"data":[{"value":"42"}]}}\n200'
+  }));
+  const rows = await fetchSeries(stocks.id, 'test-secret', undefined, requestEiaWithCurl);
+  assert.deepEqual(rows, [{ value: '42' }]);
+  const [command, args, options] = mock.mock.calls[0].arguments;
+  assert.equal(command, 'curl');
+  assert.ok(args.includes('sort[0][column]=period'));
+  assert.ok(args.includes('api_key@-'));
+  assert.ok(args.every(arg => !arg.includes('test-secret')));
+  assert.equal(options.input, 'test-secret');
+  assert.equal(options.env.EIA_API_KEY, undefined);
+});
+
+test('reports known 403 codes without echoing upstream messages or unknown codes', async t => {
+  const known = { error: { code: 'API_KEY_UNAUTHORIZED', message: 'test-secret' } };
+  const unknown = { error: { code: 'test-secret' } };
+  const cases = [
+    [Response.json(known, { status: 403 }), 'API_KEY_UNAUTHORIZED'],
+    [Response.json(unknown, { status: 403 }), 'no recognized EIA error code'],
+    [new Response('<html>test-secret</html>', { status: 403 }), 'non-JSON response']
+  ];
+  const fetchMock = t.mock.method(globalThis, 'fetch');
+  for (const [response, detail] of cases) {
+    fetchMock.mock.mockImplementationOnce(async () => response);
+    await assert.rejects(fetchSeries(stocks.id, 'test-secret'), {
+      message: `${stocks.id}: HTTP 403 (${detail})`
+    });
+  }
 });

@@ -1,12 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { EIA_SERIES, completeWeeks, fetchSeries } from '../links/public/pages/eia-weekly.mjs';
+import { requestEiaWithCurl } from './eia-curl.mjs';
 
 const apiKey = process.env.EIA_API_KEY?.trim();
 if (!apiKey) throw new Error('Set the EIA_API_KEY Actions secret before refreshing');
 
 const seriesRows = [];
 for (const series of EIA_SERIES) {
-  seriesRows.push([series, await fetchSeries(series.id, apiKey)]);
+  seriesRows.push([series, await fetchSeries(series.id, apiKey, undefined, requestEiaWithCurl)]);
 }
 const rows = completeWeeks(seriesRows);
 const snapshot = new URL('../links/public/pages/eia-weekly.json', import.meta.url);
