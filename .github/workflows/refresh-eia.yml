@@ -1,0 +1,40 @@
+name: Refresh EIA dashboard data
+
+on:
+  schedule:
+    # Daily after the usual weekly EIA releases, including holiday delays.
+    - cron: '37 21 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-eia
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+      - name: Fetch and validate EIA observations
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: node scripts/refresh-eia.mjs
+      - name: Open or update data pull request
+        uses: >- # v8.1.4
+          peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03
+        with:
+          add-paths: links/public/pages/eia-weekly.json
+          branch: automation/refresh-eia
+          delete-branch: true
+          commit-message: Update EIA dashboard data
+          title: Update EIA dashboard data
+          body: >-
+            Refresh the dashboard with the latest complete weeks from EIA.
+            Merge to publish via GitHub Pages.
