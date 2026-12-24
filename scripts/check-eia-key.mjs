@@ -13,14 +13,32 @@ url.searchParams.set('length', '120');
 url.searchParams.set('sort[0][column]', 'period');
 url.searchParams.set('sort[0][direction]', 'desc');
 
+const details = process.argv.includes('--details');
 const userAgent = { 'User-Agent': 'onyxraven-eia-refresh/1.0' };
+
+function redact(value) {
+  return value.replaceAll(key, '[redacted]')
+    .replaceAll(encodeURIComponent(key), '[redacted]')
+    .replace(/api_key=[^\s&"'<>]+/gi, 'api_key=[redacted]')
+    .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, ' ');
+}
+
+if (details) {
+  const proxyVars = Object.keys(process.env).filter(name =>
+    /^(https?_proxy|all_proxy|no_proxy|node_use_env_proxy)$/i.test(name) && process.env[name]);
+  console.log(`Node ${process.version}; proxy variables set: ${proxyVars.join(', ') || 'none'}`);
+}
 const fetchOptions = () => ({ redirect: 'manual', signal: AbortSignal.timeout(15_000) });
 const probes = [
   ['Node fetch (default)', () => fetch(url, fetchOptions())],
   ['Node fetch (named User-Agent)', () => fetch(url, { ...fetchOptions(), headers: userAgent })],
   ['Node HTTPS (named User-Agent)', () => new Promise((resolve, reject) => {
     const req = get(url, { headers: userAgent, signal: AbortSignal.timeout(15_000) }, res => {
-      resolve({ status: res.statusCode, json: () => new Response(Readable.toWeb(res)).json() });
+      resolve({
+        status: res.statusCode,
+        headers: new Headers(res.headers),
+        text: () => new Response(Readable.toWeb(res)).text()
+      });
     });
     req.on('error', reject);
   })]
@@ -30,7 +48,13 @@ let succeeded = false;
 for (const [label, request] of probes) {
   try {
     const response = await request();
-    const body = await response.json().catch(() => undefined);
+    const text = await response.text();
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      // A gateway can return an HTML or plain-text error instead of EIA JSON.
+    }
     const rows = body?.response?.data;
     let detail = body === undefined ? 'non-JSON response' : 'JSON without observations';
     if (Array.isArray(rows) && response.status === 200) {
@@ -43,6 +67,13 @@ for (const [label, request] of probes) {
       'API_KEY_UNAUTHORIZED', 'API_KEY_UNVERIFIED', 'OVER_RATE_LIMIT'
     ].includes(code)) detail = code;
     console.log(`${label}: HTTP ${response.status} (${detail})`);
+    if (details && response.status >= 400) {
+      for (const name of ['content-type', 'server', 'via', 'x-cache', 'cf-ray', 'x-amzn-errortype']) {
+        const value = response.headers.get(name);
+        if (value) console.log(`  ${name}: ${redact(value)}`);
+      }
+      if (text) console.log(`  Body excerpt:\n${redact(text).slice(0, 2000)}`);
+    }
   } catch {
     console.log(`${label}: request failed (network error or timeout)`);
   }

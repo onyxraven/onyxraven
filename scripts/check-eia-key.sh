@@ -12,4 +12,4 @@ printf 'EIA API key: ' >&2
 IFS= read -rs key
 printf '\n' >&2
 
-EIA_API_KEY="$key" exec node scripts/check-eia-key.mjs
+EIA_API_KEY="$key" exec node scripts/check-eia-key.mjs "$@"
