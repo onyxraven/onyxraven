@@ -1,5 +1,6 @@
 import { get } from 'node:https';
 import { Readable } from 'node:stream';
+import { requestEiaWithCurl } from './eia-curl.mjs';
 
 const key = process.env.EIA_API_KEY?.trim();
 if (!key) {
@@ -20,7 +21,7 @@ function redact(value) {
   return value.replaceAll(key, '[redacted]')
     .replaceAll(encodeURIComponent(key), '[redacted]')
     .replace(/api_key=[^\s&"'<>]+/gi, 'api_key=[redacted]')
-    .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, ' ');
+    .replace(/\p{Cc}/gu, character => character === '\n' || character === '\t' ? character : ' ');
 }
 
 if (details) {
@@ -36,12 +37,14 @@ const literal = new URL(`${minimal.href}&sort[0][column]=period&sort[0][directio
 const keyOnly = new URL(minimal);
 keyOnly.searchParams.delete('length');
 
-const probes = process.argv.includes('--compare-query') ? [
+const curlProbe = ['curl (used by Actions)', () => requestEiaWithCurl(keyOnly)];
+const queryProbes = [
   ['Encoded sort brackets (original)', () => fetch(url, fetchOptions())],
   ['Literal sort brackets (like curl)', () => fetch(literal, fetchOptions())],
   ['Key and length only', () => fetch(minimal, fetchOptions())],
   ['Key only', () => fetch(keyOnly, fetchOptions())]
-] : [
+];
+const transportProbes = [
   ['Node fetch (default)', () => fetch(url, fetchOptions())],
   ['Node fetch (named User-Agent)', () => fetch(url, { ...fetchOptions(), headers: userAgent })],
   ['Node HTTPS (named User-Agent)', () => new Promise((resolve, reject) => {
@@ -53,8 +56,12 @@ const probes = process.argv.includes('--compare-query') ? [
       });
     });
     req.on('error', reject);
-  })]
+  })],
+  curlProbe
 ];
+let probes = transportProbes;
+if (process.argv.includes('--curl')) probes = [curlProbe];
+else if (process.argv.includes('--compare-query')) probes = queryProbes;
 
 let succeeded = false;
 for (const [label, request] of probes) {

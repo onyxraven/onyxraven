@@ -23,6 +23,10 @@ from `links/public/pages/`. The fetch script is in `scripts/`, and the key is
 only passed to its Actions step. Serve `links/public/` over HTTP for a local
 preview; the browser loads a JavaScript module and a JSON asset.
 
+The workflow uses curl for EIA requests. To test the same request locally
+with Node and curl installed, run `./scripts/check-eia-key.sh --curl`.
+The prompt does not echo your key, and the check does not update the snapshot.
+
 If EIA returns HTTP 403, check the parenthesized detail in the fetch step's
 log. A recognized `API_KEY_*` code is the gateway's reported reason. A
 non-JSON response or an unrecognized code does not establish a key problem.

@@ -28,16 +28,13 @@ export const EIA_SERIES = [
   { id: 'PET.EMD_EPD2D_PTE_SCA_DPG.W', target: 'diesel.ca', scale: 1, name: 'California ULSD Diesel' }
 ];
 
-export async function fetchSeries(id, apiKey, baseUrl = 'https://api.eia.gov') {
+export async function fetchSeries(id, apiKey, baseUrl = 'https://api.eia.gov', request = fetch) {
   const url = new URL(`${baseUrl}/v2/seriesid/${id}`);
   if (apiKey) url.searchParams.set('api_key', apiKey);
-  url.searchParams.set('length', '120');
-  url.searchParams.set('sort[0][column]', 'period');
-  url.searchParams.set('sort[0][direction]', 'desc');
 
   let response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(30_000), redirect: 'error' });
+    response = await request(url, { signal: AbortSignal.timeout(30_000), redirect: 'error' });
   } catch {
     throw new Error(`${id}: request failed`);
   }
@@ -58,7 +55,7 @@ export async function fetchSeries(id, apiKey, baseUrl = 'https://api.eia.gov') {
   const body = await response.json().catch(() => null);
   const rows = body?.response?.data;
   if (!Array.isArray(rows) || !rows.length) throw new Error(`${id}: no EIA data`);
-  return rows;
+  return rows.slice(0, 120);
 }
 
 export function completeWeeks(seriesRows) {
