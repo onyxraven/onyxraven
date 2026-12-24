@@ -1,6 +1,6 @@
 import { get } from 'node:https';
 import { Readable } from 'node:stream';
-import { requestEiaWithCurl } from './eia-curl.mjs';
+import { inspectEiaCurl, requestEiaWithCurl } from './eia-curl.mjs';
 
 const key = process.env.EIA_API_KEY?.trim();
 if (!key) {
@@ -62,6 +62,25 @@ const transportProbes = [
 let probes = transportProbes;
 if (process.argv.includes('--curl')) probes = [curlProbe];
 else if (process.argv.includes('--compare-query')) probes = queryProbes;
+else if (process.argv.includes('--compare-exact-url')) {
+  try {
+    const { status, effectiveUrl } = inspectEiaCurl(keyOnly);
+    const effective = new URL(effectiveUrl);
+    if (effective.origin !== url.origin || effective.pathname !== url.pathname ||
+        effective.searchParams.get('api_key') !== key) {
+      throw new Error('Unexpected curl request URL');
+    }
+    const request = new Request(effectiveUrl, fetchOptions());
+    const sameKeyEncoding = effective.search.split('&')[0] === keyOnly.search;
+    console.log(`curl: HTTP ${status}`);
+    console.log(`Node key encoding already matches curl: ${sameKeyEncoding ? 'yes' : 'no'}`);
+    console.log(`Node kept curl URL byte-for-byte: ${request.url === effectiveUrl ? 'yes' : 'no'}`);
+    probes = [['Node fetch (curl URL)', () => fetch(request)]];
+  } catch {
+    console.error('Could not compare curl and Node request URLs.');
+    process.exit(1);
+  }
+}
 
 let succeeded = false;
 for (const [label, request] of probes) {
