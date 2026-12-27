@@ -162,6 +162,10 @@ export async function fetchSeries(
   const url = new URL(`${baseUrl}/v2/seriesid/${id}`);
   if (apiKey) url.searchParams.set("api_key", apiKey);
 
+  url.searchParams.set("length", "120");
+  url.searchParams.set("sort[0][column]", "period");
+  url.searchParams.set("sort[0][direction]", "desc");
+
   let response;
   try {
     response = await request(url, {
@@ -193,7 +197,7 @@ export async function fetchSeries(
   const rows = body?.response?.data;
   if (!Array.isArray(rows) || !rows.length)
     throw new Error(`${id}: no EIA data`);
-  return rows.slice(0, 120);
+  return rows;
 }
 
 export function completeWeeks(seriesRows) {
@@ -250,4 +254,29 @@ export function completeWeeks(seriesRows) {
     throw new Error("EIA snapshot would contain gaps in weekly history");
   }
   return rows;
+}
+
+// Both published and manual snapshots must support every chart and comparison.
+export function validateSnapshot(rows) {
+  if (!Array.isArray(rows) || rows.length !== 104)
+    throw new Error("Expected 104 complete EIA weeks");
+  let previous;
+  for (const row of rows) {
+    const date = new Date(row?.date);
+    if (
+      date.getUTCDay() !== 5 ||
+      date.toISOString().slice(0, 10) !== row.date ||
+      (previous && date - previous !== 604_800_000)
+    ) throw new Error("Expected consecutive Fridays in EIA snapshot");
+    previous = date;
+    for (const { target } of EIA_SERIES) {
+      const value = target.split(".").reduce((obj, key) => obj?.[key], row);
+      if (!Number.isFinite(value))
+        throw new Error(`Missing or invalid ${target} on ${row.date}`);
+    }
+  }
+}
+
+export function isStale(rows, now = Date.now()) {
+  return now - Date.parse(rows.at(-1).date) >= 15 * 86_400_000;
 }

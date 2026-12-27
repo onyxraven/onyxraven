@@ -1,7 +1,8 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
 import { test } from 'node:test';
-import { EIA_SERIES, completeWeeks, fetchSeries } from '../links/public/pages/eia-weekly.mjs';
+import { EIA_SERIES, completeWeeks, fetchSeries, validateSnapshot, isStale } from '../links/public/pages/eia-weekly.mjs';
 import { requestEiaWithCurl } from './eia-curl.mjs';
 
 const stocks = EIA_SERIES.find(series => series.target === 'comm');
@@ -34,7 +35,10 @@ test('does not surface a secret-bearing URL on request failures', async t => {
   await assert.rejects(fetchSeries(stocks.id, 'test-secret'), { message: `${stocks.id}: request failed` });
   assert.equal(fetchMock.mock.callCount(), 1);
   const [url, options] = fetchMock.mock.calls[0].arguments;
-  assert.equal(url.search, '?api_key=test-secret');
+  assert.equal(url.searchParams.get('api_key'), 'test-secret');
+  assert.equal(url.searchParams.get('length'), '120');
+  assert.equal(url.searchParams.get('sort[0][column]'), 'period');
+  assert.equal(url.searchParams.get('sort[0][direction]'), 'desc');
   assert.equal(options.redirect, 'error');
 });
 
@@ -69,4 +73,38 @@ test('reports known 403 codes without echoing upstream messages or unknown codes
       message: `${stocks.id}: HTTP 403 (${detail})`
     });
   }
+});
+
+
+const snapshot = JSON.parse(await readFile(new URL('../links/public/pages/eia-weekly.json', import.meta.url)));
+
+test('all 27 feeds round-trip the dashboard snapshot and roll forward one week', () => {
+  validateSnapshot(snapshot);
+  assert.equal(EIA_SERIES.length, 27);
+  const next = new Date(snapshot.at(-1).date);
+  next.setUTCDate(next.getUTCDate() + 7);
+  const updated = [...snapshot, { ...snapshot.at(-1), date: next.toISOString().slice(0, 10) }];
+  const feeds = EIA_SERIES.map(series => [series, updated.map(row => {
+    const [key, region] = series.target.split('.');
+    const day = new Date(row.date);
+    if (region) day.setUTCDate(day.getUTCDate() - 4);
+    const value = region ? row[key][region] : row[key];
+    return { period: day.toISOString().slice(0, 10), value: String(value / series.scale) };
+  }).reverse()]);
+  assert.deepEqual(completeWeeks(feeds), updated.slice(1));
+  feeds[0][1].shift();
+  assert.deepEqual(completeWeeks(feeds), snapshot);
+});
+
+test('rejects truncated, misaligned and incomplete snapshots and detects stale data', () => {
+  assert.throws(() => validateSnapshot(snapshot.slice(1)), /104/);
+  const rows = structuredClone(snapshot);
+  rows[1].date = rows[0].date;
+  assert.throws(() => validateSnapshot(rows), /Fridays/);
+  rows[1].date = snapshot[1].date;
+  delete rows[1].diesel.ca;
+  assert.throws(() => validateSnapshot(rows), /diesel.ca/);
+  const last = Date.parse(snapshot.at(-1).date);
+  assert.equal(isStale(snapshot, last + 14 * 86400000), false);
+  assert.equal(isStale(snapshot, last + 15 * 86400000), true);
 });

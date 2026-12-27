@@ -25,6 +25,8 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: node scripts/refresh-eia.mjs
+      - name: Test refreshed snapshot and dashboard data pipeline
+        run: node --test scripts/refresh-eia.test.mjs
       - name: Open or update data pull request
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03
         with:

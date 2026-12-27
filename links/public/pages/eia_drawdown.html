@@ -162,11 +162,11 @@
                 class="tabular-mono inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300"
               >
                 <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-                <span id="dataSourceLabel">ILLUSTRATIVE BASELINE</span>
+                <span id="dataSourceLabel">LOADING EIA SNAPSHOT</span>
               </span>
             </div>
             <p class="hidden text-[11px] text-slate-400 sm:block">
-              Synchronized Stockpiles, Seasonal Bands, Crack Spreads, Days of
+              Synchronized Stockpiles, 52-week comparisons, Estimated Crack Spreads, Days of
               Supply, Implied Demand &amp; PADD Regions
             </p>
           </div>
@@ -212,34 +212,13 @@
             </button>
           </div>
 
-          <!-- Global Seasonal Band Toggle -->
+          <!-- Global Prior year Toggle -->
           <button
             id="globalSeasonalBtn"
             class="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/35 bg-indigo-500/15 px-2.5 py-1.5 text-xs font-medium text-indigo-300 transition hover:bg-indigo-500/25"
-            title="Toggle 5-Year Seasonal Bands across Stock & Flow charts"
+            title="Toggle 52-week comparisons across Stock & Flow charts"
           >
-            <span>5Y Seasonal Bands</span>
-          </button>
-
-          <!-- Event Annotations Toggle -->
-          <button
-            id="toggleEventsBtn"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/15 px-2.5 py-1.5 text-xs font-medium text-blue-300 transition hover:bg-blue-500/25"
-          >
-            <svg
-              class="h-3.5 w-3.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5"
-              />
-            </svg>
-            <span>Events</span>
+            <span>52-week comparisons</span>
           </button>
 
           <!-- Expand / Collapse All Explainers -->
@@ -425,7 +404,7 @@
             <span
               id="kpiSprCap"
               class="tabular-mono rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300"
-              >--% cap</span
+              >--% of ref</span
             >
           </div>
           <div class="mt-2 flex items-baseline gap-2">
@@ -440,7 +419,7 @@
             class="tabular-mono mt-1.5 flex items-center justify-between text-[11px]"
           >
             <span id="kpiSprWoW" class="text-rose-400">-- WoW</span>
-            <span class="text-slate-500">Auth: 714M</span>
+            <span class="text-slate-500">Ref: 714M</span>
           </div>
         </div>
 
@@ -490,13 +469,13 @@
           </div>
           <div class="tabular-mono mt-2 space-y-1 text-[11px]">
             <div class="flex items-center justify-between">
-              <span class="text-slate-400">To 250M Stat:</span>
+              <span class="text-slate-400">To 250M:</span>
               <span id="kpiRunway250" class="font-semibold text-amber-300"
                 >--</span
               >
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-slate-400">To 170M Phys:</span>
+              <span class="text-slate-400">To 170M:</span>
               <span id="kpiRunway170" class="font-semibold text-rose-300"
                 >--</span
               >
@@ -504,12 +483,12 @@
           </div>
         </div>
 
-        <!-- Card 4: Crude Spot & 3:2:1 Crack -->
+        <!-- Card 4: Crude Spot & Est. 3:2:1 Crack -->
         <div class="telemetry-card flex flex-col justify-between p-3.5">
           <div class="flex items-center justify-between">
             <span
               class="text-[11px] font-semibold tracking-wider text-sky-400 uppercase"
-              >Crude &amp; 3:2:1 Crack</span
+              >Crude &amp; Est. 3:2:1 Crack</span
             >
             <span
               id="kpiCrackVal"
@@ -595,7 +574,7 @@
           <div class="flex items-center justify-between">
             <span
               class="text-[11px] font-semibold tracking-wider text-violet-400 uppercase"
-              >Days of Supply</span
+              >Est. Days of Supply</span
             >
             <span
               id="kpiRefVal"
@@ -636,7 +615,7 @@
 
       <!-- ==================== 6 SYNCHRONIZED FULL-WIDTH STACKED CHARTS ==================== -->
       <div class="space-y-4">
-        <!-- CHART 1: Crude Stockpiles, 5Y Seasonal Bands & SPR Thresholds -->
+        <!-- CHART 1: Crude Stockpiles, 52-week comparisons & SPR Thresholds -->
         <section class="telemetry-card p-3.5 sm:p-4">
           <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -644,7 +623,7 @@
                 class="flex items-center gap-2 text-sm font-bold text-slate-100"
               >
                 <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-                1. Crude Stockpiles, 5-Yr Seasonal Bands &amp; SPR Thresholds
+                1. Crude Stockpiles, 52-week comparisons &amp; SPR Thresholds
                 <span class="tabular-mono text-xs font-normal text-slate-400"
                   >(M bbl)</span
                 >
@@ -666,7 +645,7 @@
                   checked
                   class="rounded accent-indigo-500"
                 />
-                <span>5Y Seasonal (Comm)</span>
+                <span>52 weeks earlier (Comm)</span>
               </label>
               <label
                 class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#232f42] bg-[#1a2333] px-2.5 py-1 text-slate-300 hover:text-white"
@@ -687,7 +666,7 @@
                   checked
                   class="rounded accent-amber-500"
                 />
-                <span>5-Wk SPR Runway</span>
+                <span>12-week projection</span>
               </label>
             </div>
           </div>
@@ -697,21 +676,18 @@
             class="explainer-panel mb-3 hidden space-y-1 p-3 text-xs leading-relaxed text-slate-300"
           >
             <div class="font-semibold text-sky-300">
-              How to Read Stockpiles, 5-Year Seasonal Bands &amp; SPR Runway
+              How to Read Stockpiles, 52-week comparisons &amp; SPR Runway
             </div>
             <p>
               <strong>SPR vs. Commercial:</strong> Strategic Petroleum Reserve
-              (SPR) barrels are government emergency/loan reserves (714M
-              statutory cap), while Commercial crude sits in private tanks and
-              refineries. <strong>5-Year Seasonal Bands</strong> show the
-              historical Min–Max envelope and 5-year average for that calendar
-              week—helping distinguish normal seasonal inventory cycles from
-              true supply tightness or gluts.
+              (SPR) holds emergency crude. Commercial stocks exclude the SPR.
+              Dashed comparison lines use observations 52 weeks earlier and
+              start only when the snapshot contains that history.
             </p>
             <p class="tabular-mono text-[11px] text-slate-400">
-              Runway Formula: Remaining barrels above 250M (statutory floor) or
-              170M (estimated physical/mechanical tank bottom) ÷ |5-week SPR
-              drawdown rate|.
+              The 250M and 170M scenarios divide remaining barrels above
+              each reference level by the five-week average weekly draw.
+              The projection assumes that pace continues.
             </p>
           </div>
 
@@ -776,7 +752,7 @@
           </div>
         </section>
 
-        <!-- CHART 3: Finished Product Stocks (Gasoline, Distillate, Cushing) & 5Y Seasonal Bands -->
+        <!-- CHART 3: Finished Product Stocks (Gasoline, Distillate, Cushing) & 52-week comparisons -->
         <section class="telemetry-card p-3.5 sm:p-4">
           <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -806,7 +782,7 @@
                   checked
                   class="rounded accent-indigo-500"
                 />
-                <span>5Y Seasonal Band</span>
+                <span>52 weeks earlier</span>
               </label>
               <div
                 class="inline-flex rounded-md border border-[#232f42] bg-[#1a2333] p-0.5"
@@ -863,7 +839,7 @@
           </div>
         </section>
 
-        <!-- CHART 4: Crude Spot, Crack Spreads & Margins + Lag-Offset Correlation -->
+        <!-- CHART 4: Crude Spot, Estimated Crack Spreads & Margins + Lag-Offset Correlation -->
         <section class="telemetry-card p-3.5 sm:p-4">
           <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -871,7 +847,7 @@
                 class="flex items-center gap-2 text-sm font-bold text-slate-100"
               >
                 <span class="h-2 w-2 rounded-full bg-purple-400"></span>
-                4. Crude Spot, Crack Spreads &amp; Pump Margins
+                4. Crude Spot, Estimated Crack Spreads &amp; Pump Margins
                 <span class="tabular-mono text-xs font-normal text-slate-400"
                   >($/bbl)</span
                 >
@@ -930,11 +906,11 @@
             </div>
             <div class="flex flex-wrap items-center gap-4">
               <span>
-                <span class="text-slate-400">Rolling R² (WTI → Gas):</span>
+                <span class="text-slate-400">24-week R² (WTI → Gas):</span>
                 <span id="r2GasVal" class="font-bold text-emerald-300">--</span>
               </span>
               <span>
-                <span class="text-slate-400">Rolling R² (WTI → Diesel):</span>
+                <span class="text-slate-400">24-week R² (WTI → Diesel):</span>
                 <span id="r2DieselVal" class="font-bold text-rose-300">--</span>
               </span>
             </div>
@@ -945,14 +921,14 @@
             class="explainer-panel mb-3 hidden space-y-1 p-3 text-xs leading-relaxed text-slate-300"
           >
             <div class="font-semibold text-sky-300">
-              How to Read Crack Spreads, Pump Margins &amp; Lag Correlation (R²)
+              How to Read Estimated Crack Spreads, Pump Margins &amp; Lag Correlation (R²)
             </div>
             <p>
-              <strong>Crack spreads</strong> measure the price spread between
-              refined products ($/gal × 42 bbl/gal) and crude oil ($/bbl). A
-              rising crack spread alongside high refinery utilization signals
-              <em>refining margin expansion</em> or product tightness rather
-              than crude scarcity alone. Use the
+              These estimates use 78% of regular gasoline and 80% of diesel
+              retail prices, multiplied by 42 gallons per barrel, less WTI.
+              The 3:2:1 estimate weights gasoline twice as heavily as diesel.
+              Retail taxes and distribution costs limit comparisons with
+              refinery margins. Use the
               <strong>Lag Slider (0–3 wks)</strong> to shift crude prices
               forward against retail pump prices and watch how the
               <strong>Rolling R²</strong> (coefficient of determination,
@@ -1011,14 +987,12 @@
               Supplied")
             </div>
             <p>
-              <strong>Days of Supply</strong> divides current stock barrels by
-              the daily run/demand rate (e.g., Crude Stocks ÷ 4-wk Refinery
-              Inputs; Gas/Diesel Stocks ÷ 4-wk Implied Demand)—showing how many
-              days of consumption remain at current pace.
-              <strong>Implied Demand ("Product Supplied")</strong> proxies
-              domestic consumption + net product movement, while
-              <strong>Crude &amp; Product Exports</strong> show overseas pull
-              that can drain US stocks even when domestic driving is steady.
+              Gasoline and distillate cover divide stocks by four weeks of
+              average daily product supplied, a proxy for demand. Crude cover
+              uses commercial stocks divided by estimated daily runs, using
+              weekly utilization times an assumed capacity of 18.3 million
+              barrels per day with a minimum of 12 million. The demand view
+              also shows four-week average daily crude exports.
             </p>
           </div>
 
@@ -1187,13 +1161,12 @@
             class="space-y-1.5 rounded-lg border border-[#232f42] bg-[#0e1420] p-3.5"
           >
             <div class="font-semibold text-purple-300">
-              2. Spotting Refining Bottlenecks via Crack Spreads
+              2. Spotting Refining Bottlenecks via Estimated Crack Spreads
             </div>
             <p class="leading-relaxed text-slate-300">
-              In <strong>Chart 4</strong>, when crack spreads (especially Diesel
-              Crack or 3:2:1) widen while WTI is flat or falling—and refinery
-              utilization pushes above 94–96%—refining or distillate supply
-              constraints are driving pump prices rather than raw crude alone.
+              Compare the estimated spreads in Chart 4 with utilization and
+              product stocks. Retail prices can lag crude prices, so wider
+              spreads alone cannot establish a supply constraint.
             </p>
           </div>
 
@@ -1201,12 +1174,11 @@
             class="space-y-1.5 rounded-lg border border-[#232f42] bg-[#0e1420] p-3.5"
           >
             <div class="font-semibold text-indigo-300">
-              3. Seasonal Bands &amp; Days of Supply
+              3. 52-week comparisons &amp; Days of Supply
             </div>
             <p class="leading-relaxed text-slate-300">
-              Use <strong>5-Year Seasonal Bands</strong> (Charts 1 &amp; 3) to
-              separate routine spring/autumn maintenance or driving-season
-              shifts from structural deficits. Pair raw barrels with
+              Compare stocks with the same point 52 weeks earlier in Charts
+              1 and 3. Check the change against estimated
               <strong>Days of Supply</strong> (Chart 5): falling days of cover
               mean less buffer against shocks even if a single week's stock
               print looks modest.
@@ -1253,8 +1225,8 @@
               The dashboard loads the latest reviewed EIA snapshot
               automatically; no API key is needed. To fetch data before the next
               publication, click <strong>Live EIA API</strong> and use your own
-              EIA key or proxy. Seasonal bands and other modeled overlays are
-              illustrative, not fetched EIA observations.
+              EIA key or proxy. Retail quotes are from Monday of the
+              week ending Friday. Spot prices are weekly averages.
             </p>
           </div>
         </div>
@@ -1480,31 +1452,13 @@ http.createServer(async (req, res) => {
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script type="module">
-      import { EIA_SERIES, completeWeeks, fetchSeries } from "./eia-weekly.mjs";
+      import { EIA_SERIES, completeWeeks, fetchSeries, validateSnapshot, isStale } from "./eia-weekly.mjs";
       (function () {
         "use strict";
 
-        const SPR_AUTH_CAP = 714.0;
-        const SPR_STAT_MIN = 250.0;
-        const SPR_PHYS_MIN = 170.0;
-
-        const EVENT_MARKERS = [
-          {
-            date: "2026-02-20",
-            label: "Feb '26 ME Conflict",
-            color: "#f43f5e",
-          },
-          {
-            date: "2026-03-13",
-            label: "Mar 11: 172M SPR Loan",
-            color: "#f59e0b",
-          },
-          {
-            date: "2026-10-09",
-            label: "Oct '26: 40M Final Tranche",
-            color: "#a855f7",
-          },
-        ];
+        const SPR_REFERENCE = 714.0;
+        const SPR_UPPER_TARGET = 250.0;
+        const SPR_LOWER_TARGET = 170.0;
 
         const PADD_META = [
           {
@@ -1564,359 +1518,34 @@ http.createServer(async (req, res) => {
         ];
 
         // =========================================================================
-        // BASELINE 104-WEEK GENERATOR + 5-YEAR SEASONAL BANDS
-        // =========================================================================
-        function interpolateKeyframes(dates, keyframes) {
-          const kfTimes = keyframes.map(([d, v]) => [
-            new Date(d + "T00:00:00Z").getTime(),
-            v,
-          ]);
-          return dates.map((dStr) => {
-            const t = new Date(dStr + "T00:00:00Z").getTime();
-            if (t <= kfTimes[0][0]) return kfTimes[0][1];
-            if (t >= kfTimes[kfTimes.length - 1][0])
-              return kfTimes[kfTimes.length - 1][1];
-            for (let i = 0; i < kfTimes.length - 1; i++) {
-              const [t0, v0] = kfTimes[i];
-              const [t1, v1] = kfTimes[i + 1];
-              if (t >= t0 && t <= t1) {
-                return v0 + (v1 - v0) * ((t - t0) / (t1 - t0));
-              }
-            }
-            return kfTimes[kfTimes.length - 1][1];
-          });
-        }
-
-        function dayOfYear(dateStr) {
-          const d = new Date(dateStr + "T00:00:00Z");
-          const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-          return Math.floor((d - start) / 86400000);
-        }
-
-        // 5-year seasonal band generator keyed by calendar day-of-year so it works for any date
-        function seasonalBandForDate(dateStr, seriesKey) {
-          const doy = dayOfYear(dateStr);
-          const phase = (doy / 365.25) * Math.PI * 2;
-          if (seriesKey === "comm") {
-            const avg = 432 + Math.sin(phase - 0.8) * 16;
-            return {
-              min: +(avg - 24).toFixed(1),
-              avg: +avg.toFixed(1),
-              max: +(avg + 26).toFixed(1),
-            };
-          }
-          if (seriesKey === "cushing") {
-            const avg = 28.5 + Math.cos(phase + 0.6) * 4.2;
-            return {
-              min: +(avg - 7.5).toFixed(2),
-              avg: +avg.toFixed(2),
-              max: +(avg + 8.0).toFixed(2),
-            };
-          }
-          if (seriesKey === "gasStocks") {
-            // Higher in winter/early spring, drawn down in summer driving season
-            const avg = 229 + Math.cos(phase) * 15;
-            return {
-              min: +(avg - 16).toFixed(1),
-              avg: +avg.toFixed(1),
-              max: +(avg + 17).toFixed(1),
-            };
-          }
-          // distStocks
-          const avg = 123 + Math.cos(phase - 0.4) * 11;
-          return {
-            min: +(avg - 14).toFixed(1),
-            avg: +avg.toFixed(1),
-            max: +(avg + 15).toFixed(1),
-          };
-        }
-
-        function generateBaselineDataset() {
-          const endDate = new Date("2026-12-11T00:00:00Z");
-          const dates = [];
-          for (let i = 103; i >= 0; i--) {
-            const d = new Date(endDate.getTime() - i * 7 * 86400000);
-            dates.push(d.toISOString().slice(0, 10));
-          }
-
-          const sprBase = interpolateKeyframes(dates, [
-            ["2024-12-20", 393.0],
-            ["2025-06-20", 402.8],
-            ["2025-12-19", 412.5],
-            ["2026-02-20", 415.4],
-            ["2026-03-20", 415.1],
-            ["2026-04-03", 413.3],
-            ["2026-05-01", 392.7],
-            ["2026-06-05", 349.2],
-            ["2026-07-03", 319.5],
-            ["2026-08-07", 298.7],
-            ["2026-09-04", 285.4],
-            ["2026-10-02", 283.0],
-            ["2026-10-30", 282.2],
-            ["2026-11-06", 279.5],
-            ["2026-11-13", 276.4],
-            ["2026-11-20", 273.5],
-            ["2026-11-27", 270.5],
-            ["2026-12-04", 267.1],
-            ["2026-12-11", 264.0],
-          ]);
-
-          const commBase = interpolateKeyframes(dates, [
-            ["2024-12-20", 418.2],
-            ["2025-03-28", 441.5],
-            ["2025-07-18", 422.0],
-            ["2025-11-14", 432.4],
-            ["2026-02-20", 428.0],
-            ["2026-05-01", 439.2],
-            ["2026-08-07", 421.8],
-            ["2026-10-16", 415.6],
-            ["2026-11-20", 421.2],
-            ["2026-12-04", 424.6],
-            ["2026-12-11", 422.526],
-          ]);
-
-          const wtiBase = interpolateKeyframes(dates, [
-            ["2024-12-20", 70.1],
-            ["2025-02-14", 72.8],
-            ["2025-05-16", 64.5],
-            ["2025-08-15", 66.2],
-            ["2025-11-21", 59.4],
-            ["2026-01-30", 62.5],
-            ["2026-02-20", 74.0],
-            ["2026-03-20", 104.8],
-            ["2026-04-17", 108.9],
-            ["2026-06-19", 71.2],
-            ["2026-08-21", 86.5],
-            ["2026-10-16", 108.2],
-            ["2026-11-20", 84.5],
-            ["2026-12-04", 77.2],
-            ["2026-12-11", 75.92],
-          ]);
-
-          const gasBase = interpolateKeyframes(dates, [
-            ["2024-12-20", 3.06],
-            ["2025-04-18", 3.24],
-            ["2025-08-15", 3.18],
-            ["2025-12-19", 3.05],
-            ["2026-02-20", 3.14],
-            ["2026-04-24", 4.18],
-            ["2026-06-26", 3.68],
-            ["2026-09-18", 4.36],
-            ["2026-11-06", 3.89],
-            ["2026-12-04", 3.512],
-            ["2026-12-11", 3.464],
-          ]);
-
-          const dieselBase = interpolateKeyframes(dates, [
-            ["2024-12-20", 3.52],
-            ["2025-03-21", 3.68],
-            ["2025-09-19", 3.59],
-            ["2025-12-19", 3.54],
-            ["2026-02-20", 3.69],
-            ["2026-04-24", 5.45],
-            ["2026-06-26", 4.82],
-            ["2026-09-18", 6.53],
-            ["2026-11-06", 5.84],
-            ["2026-12-04", 5.362],
-            ["2026-12-11", 5.286],
-          ]);
-
-          const refBase = interpolateKeyframes(dates, [
-            ["2024-12-20", 91.8],
-            ["2025-02-21", 85.4],
-            ["2025-07-04", 93.2],
-            ["2025-10-17", 87.6],
-            ["2026-01-30", 86.2],
-            ["2026-05-01", 93.8],
-            ["2026-08-07", 95.4],
-            ["2026-10-16", 94.6],
-            ["2026-11-27", 97.6],
-            ["2026-12-04", 97.2],
-            ["2026-12-11", 96.9],
-          ]);
-
-          const wave = (i, amp, freq) =>
-            Math.sin(i * freq) * amp + Math.cos(i * freq * 0.53) * (amp * 0.5);
-
-          return dates.map((date, i) => {
-            const isRecent = i >= dates.length - 6;
-            const spr = +(
-              sprBase[i] + (isRecent ? 0 : wave(i, 0.25, 0.7))
-            ).toFixed(3);
-            const comm = +(
-              commBase[i] + (i >= dates.length - 2 ? 0 : wave(i, 2.4, 0.85))
-            ).toFixed(3);
-            const wti = +(
-              wtiBase[i] + (i >= dates.length - 2 ? 0 : wave(i, 1.8, 0.65))
-            ).toFixed(2);
-            const brentSpread =
-              4.5 + (wti > 90 ? 3.2 : 0.8) + Math.abs(Math.sin(i * 0.35)) * 1.6;
-            const brent = +(wti + brentSpread).toFixed(2);
-
-            const gUs = +(
-              gasBase[i] + (i >= dates.length - 2 ? 0 : wave(i, 0.035, 0.6))
-            ).toFixed(3);
-            const dUs = +(
-              dieselBase[i] + (i >= dates.length - 2 ? 0 : wave(i, 0.045, 0.55))
-            ).toFixed(3);
-
-            const gas = {
-              us: gUs,
-              p1: +(gUs - 0.034 + wave(i, 0.015, 0.4)).toFixed(3),
-              p2: +(gUs - 0.294 + wave(i, 0.02, 0.5)).toFixed(3),
-              p3: +(gUs - 0.464 + wave(i, 0.015, 0.45)).toFixed(3),
-              p4: +(gUs - 0.204 + wave(i, 0.025, 0.35)).toFixed(3),
-              p5: +(gUs + 1.146 + wave(i, 0.03, 0.3)).toFixed(3),
-              ca: +(gUs + 1.666 + wave(i, 0.04, 0.28)).toFixed(3),
-            };
-            if (i === dates.length - 1) {
-              Object.assign(gas, {
-                us: 3.464,
-                p1: 3.43,
-                p2: 3.17,
-                p3: 3.0,
-                p4: 3.26,
-                p5: 4.61,
-                ca: 5.13,
-              });
-            }
-
-            const diesel = {
-              us: dUs,
-              p1: +(dUs + 0.044 + wave(i, 0.015, 0.42)).toFixed(3),
-              p2: +(dUs - 0.126 + wave(i, 0.02, 0.48)).toFixed(3),
-              p3: +(dUs - 0.346 + wave(i, 0.015, 0.44)).toFixed(3),
-              p4: +(dUs - 0.036 + wave(i, 0.025, 0.33)).toFixed(3),
-              p5: +(dUs + 0.974 + wave(i, 0.03, 0.31)).toFixed(3),
-              ca: +(dUs + 1.654 + wave(i, 0.04, 0.27)).toFixed(3),
-            };
-            if (i === dates.length - 1) {
-              Object.assign(diesel, {
-                us: 5.286,
-                p1: 5.33,
-                p2: 5.16,
-                p3: 4.94,
-                p4: 5.25,
-                p5: 6.26,
-                ca: 6.94,
-              });
-            }
-
-            const refUtil = +(
-              refBase[i] + (i >= dates.length - 2 ? 0 : wave(i, 0.7, 0.75))
-            ).toFixed(1);
-            const gasStocks =
-              i === dates.length - 1
-                ? 225.0
-                : i === dates.length - 2
-                  ? 221.9
-                  : +(
-                      228 +
-                      Math.sin(i * 0.12) * 14 +
-                      wave(i, 2.2, 0.8)
-                    ).toFixed(2);
-            const distStocks =
-              i === dates.length - 1
-                ? 119.0
-                : i === dates.length - 2
-                  ? 118.4
-                  : +(121 + Math.cos(i * 0.11) * 9 + wave(i, 1.8, 0.7)).toFixed(
-                      2,
-                    );
-            const cushing =
-              i === dates.length - 1
-                ? 23.5
-                : i === dates.length - 2
-                  ? 23.76
-                  : +(
-                      27.5 +
-                      Math.sin(i * 0.15) * 4.5 +
-                      wave(i, 0.7, 0.9)
-                    ).toFixed(2);
-            const netImports =
-              i === dates.length - 1
-                ? 5.5
-                : +(
-                    5.9 +
-                    Math.sin(i * 0.2) * 0.6 +
-                    wave(i, 0.35, 0.95)
-                  ).toFixed(2);
-            const crudeExp = +(
-              3.9 +
-              Math.cos(i * 0.18) * 0.45 +
-              wave(i, 0.22, 0.7)
-            ).toFixed(2);
-            const gasDemand = +(
-              8.75 +
-              Math.sin((i / 52) * Math.PI * 2 - 0.5) * 0.45 +
-              wave(i, 0.12, 0.6)
-            ).toFixed(2);
-            const distDemand = +(
-              3.95 +
-              Math.cos((i / 52) * Math.PI * 2 - 0.3) * 0.25 +
-              wave(i, 0.1, 0.65)
-            ).toFixed(2);
-            const totDemand = +(
-              20.1 +
-              Math.sin((i / 52) * Math.PI * 2 - 0.4) * 0.7 +
-              wave(i, 0.2, 0.55)
-            ).toFixed(2);
-
-            return {
-              date,
-              spr,
-              comm,
-              wti,
-              brent,
-              gas,
-              diesel,
-              refUtil,
-              gasStocks,
-              distStocks,
-              cushing,
-              netImports,
-              crudeExp,
-              gasDemand,
-              distDemand,
-              totDemand,
-            };
-          });
-        }
-
-        // =========================================================================
         // DERIVED METRICS: 4W MOVING DEMAND, DAYS OF SUPPLY, CRACK SPREADS, R²
         // =========================================================================
         function enrichDataset(rows) {
           return rows.map((row, idx) => {
             const prev = idx > 0 ? rows[idx - 1] : null;
             const combined = +(row.spr + row.comm).toFixed(3);
-            const sprWoW = prev ? +(row.spr - prev.spr).toFixed(3) : 0;
-            const commWoW = prev ? +(row.comm - prev.comm).toFixed(3) : 0;
-            const netWoW = +(sprWoW + commWoW).toFixed(3);
-
-            let spr5WkAvg = sprWoW;
-            if (idx >= 5) {
-              spr5WkAvg = +((row.spr - rows[idx - 5].spr) / 5).toFixed(3);
-            } else if (idx > 0) {
-              spr5WkAvg = +((row.spr - rows[0].spr) / idx).toFixed(3);
-            }
+            const sprWoW = prev ? +(row.spr - prev.spr).toFixed(3) : null;
+            const commWoW = prev ? +(row.comm - prev.comm).toFixed(3) : null;
+            const netWoW = prev ? +(sprWoW + commWoW).toFixed(3) : null;
+            const spr5WkAvg = idx >= 5 ? +((row.spr - rows[idx - 5].spr) / 5).toFixed(4) : null;
 
             // 4-week rolling averages for implied demand & exports
             const win = rows.slice(Math.max(0, idx - 3), idx + 1);
-            const avgField = (f) =>
-              win.reduce((acc, r) => acc + r[f], 0) / win.length;
-            const gasDemand4w = +avgField("gasDemand").toFixed(2);
-            const distDemand4w = +avgField("distDemand").toFixed(2);
-            const totDemand4w = +avgField("totDemand").toFixed(2);
-            const crudeExp4w = +avgField("crudeExp").toFixed(2);
+            const avgField = (f) => win.length === 4
+              ? +(win.reduce((acc, r) => acc + r[f], 0) / 4).toFixed(5)
+              : null;
+            const gasDemand4w = avgField("gasDemand");
+            const distDemand4w = avgField("distDemand");
+            const totDemand4w = avgField("totDemand");
+            const crudeExp4w = avgField("crudeExp");
 
             // Implied refinery crude runs (MMb/d) scaled by utilization (~18.3 MMb/d capacity proxy)
             const estCrudeRuns = Math.max(12, (row.refUtil / 100) * 18.3);
             const dosCrude = +(row.comm / estCrudeRuns).toFixed(1);
-            const dosGas = +(
+            const dosGas = gasDemand4w == null ? null : +(
               row.gasStocks / Math.max(0.1, gasDemand4w)
             ).toFixed(1);
-            const dosDiesel = +(
+            const dosDiesel = distDemand4w == null ? null : +(
               row.distStocks / Math.max(0.1, distDemand4w)
             ).toFixed(1);
 
@@ -1932,11 +1561,6 @@ http.createServer(async (req, res) => {
               row.wti
             ).toFixed(2);
             const brentWtiSpread = +(row.brent - row.wti).toFixed(2);
-
-            const sComm = seasonalBandForDate(row.date, "comm");
-            const sCushing = seasonalBandForDate(row.date, "cushing");
-            const sGas = seasonalBandForDate(row.date, "gasStocks");
-            const sDist = seasonalBandForDate(row.date, "distStocks");
 
             return {
               ...row,
@@ -1958,10 +1582,7 @@ http.createServer(async (req, res) => {
               dieselCrack,
               crack321,
               brentWtiSpread,
-              sComm,
-              sCushing,
-              sGas,
-              sDist,
+              prior: rows[idx - 52],
             };
           });
         }
@@ -1982,7 +1603,7 @@ http.createServer(async (req, res) => {
                 pairs.push([data[crudeIdx].wti, pumpExtractor(data[j])]);
               }
             }
-            if (pairs.length < 5) return null;
+            if (pairs.length < windowSize) return null;
             const n = pairs.length;
             const meanX = pairs.reduce((s, p) => s + p[0], 0) / n;
             const meanY = pairs.reduce((s, p) => s + p[1], 0) / n;
@@ -1996,7 +1617,7 @@ http.createServer(async (req, res) => {
               denX += dx * dx;
               denY += dy * dy;
             }
-            if (denX === 0 || denY === 0) return 0;
+            if (denX === 0 || denY === 0) return null;
             const r = num / Math.sqrt(denX * denY);
             return +(r * r).toFixed(3);
           });
@@ -2010,7 +1631,6 @@ http.createServer(async (req, res) => {
           fullData: [],
           filteredData: [],
           range: "ALL",
-          showEvents: true,
           showSeasonalCrude: true,
           showSeasonalProd: true,
           showCombined: false,
@@ -2053,7 +1673,7 @@ http.createServer(async (req, res) => {
         }
 
         // =========================================================================
-        // CHART.JS PLUGINS (SYNCHRONIZED CROSSHAIR, EVENTS, SPR THRESHOLDS)
+        // CHART.JS PLUGINS (SYNCHRONIZED CROSSHAIR, SPR THRESHOLDS)
         // =========================================================================
         const syncCrosshairPlugin = {
           id: "syncCrosshair",
@@ -2080,63 +1700,6 @@ http.createServer(async (req, res) => {
           },
         };
 
-        const eventAnnotationsPlugin = {
-          id: "eventAnnotations",
-          afterDatasetsDraw(chart) {
-            if (!state.showEvents) return;
-            const { ctx, chartArea, scales } = chart;
-            const labels = state.filteredData.map((d) => d.date);
-            const isTopChart = chart.canvas.id === "chartStockpiles";
-
-            EVENT_MARKERS.forEach((ev) => {
-              const idx = labels.findIndex((d) => d >= ev.date);
-              if (idx === -1) return;
-              const diffDays = Math.abs(
-                (new Date(labels[idx]) - new Date(ev.date)) / 86400000,
-              );
-              if (diffDays > 10) return;
-
-              const x = scales.x.getPixelForValue(idx);
-              if (x < chartArea.left || x > chartArea.right) return;
-
-              ctx.save();
-              ctx.beginPath();
-              ctx.setLineDash([3, 3]);
-              ctx.lineWidth = 1.2;
-              ctx.strokeStyle = ev.color + "aa";
-              ctx.moveTo(x, chartArea.top);
-              ctx.lineTo(x, chartArea.bottom);
-              ctx.stroke();
-
-              if (isTopChart) {
-                ctx.setLineDash([]);
-                ctx.font = '600 10px "JetBrains Mono", monospace';
-                const textW = ctx.measureText(ev.label).width;
-                const boxW = textW + 10;
-                const boxX = Math.min(
-                  Math.max(x - boxW / 2, chartArea.left + 2),
-                  chartArea.right - boxW - 2,
-                );
-                const boxY = chartArea.top + 4;
-
-                ctx.fillStyle = "#0b0f17dd";
-                ctx.strokeStyle = ev.color;
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.roundRect(boxX, boxY, boxW, 17, 4);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = ev.color;
-                ctx.textAlign = "left";
-                ctx.textBaseline = "middle";
-                ctx.fillText(ev.label, boxX + 5, boxY + 8.5);
-              }
-              ctx.restore();
-            });
-          },
-        };
-
         const sprThresholdsPlugin = {
           id: "sprThresholds",
           afterDatasetsDraw(chart) {
@@ -2147,13 +1710,13 @@ http.createServer(async (req, res) => {
 
             const lines = [
               {
-                val: SPR_STAT_MIN,
-                label: "Statutory Min: 250M",
+                val: SPR_UPPER_TARGET,
+                label: "Scenario: 250M",
                 color: "#f59e0b",
               },
               {
-                val: SPR_PHYS_MIN,
-                label: "Est. Physical Bottom: 170M",
+                val: SPR_LOWER_TARGET,
+                label: "Scenario: 170M",
                 color: "#f43f5e",
               },
             ];
@@ -2184,7 +1747,6 @@ http.createServer(async (req, res) => {
 
         Chart.register(
           syncCrosshairPlugin,
-          eventAnnotationsPlugin,
           sprThresholdsPlugin,
         );
 
@@ -2303,6 +1865,7 @@ http.createServer(async (req, res) => {
           updateInspectorBar();
           updateRegionalSpreadBar();
           updatePaddContextBanner();
+          updateR2Readouts();
         }
 
         function attachCanvasEvents(canvasId) {
@@ -2317,6 +1880,7 @@ http.createServer(async (req, res) => {
         // KPI CARDS, INSPECTOR BAR, REGIONAL BAR & R² READOUTS
         // =========================================================================
         function fmtDelta(val, unit = "", decimals = 2) {
+          if (val == null) return "--";
           const sign = val > 0 ? "+" : "";
           return `${sign}${val.toFixed(decimals)}${unit}`;
         }
@@ -2349,7 +1913,7 @@ http.createServer(async (req, res) => {
           document.getElementById("kpiSprVal").textContent =
             latest.spr.toFixed(1);
           document.getElementById("kpiSprCap").textContent =
-            `${((latest.spr / SPR_AUTH_CAP) * 100).toFixed(1)}% cap`;
+            `${((latest.spr / SPR_REFERENCE) * 100).toFixed(1)}% of ref`;
           const sprEl = document.getElementById("kpiSprWoW");
           sprEl.textContent = `${fmtDelta(latest.sprWoW, "M", 2)} WoW`;
           sprEl.className =
@@ -2368,29 +1932,18 @@ http.createServer(async (req, res) => {
 
           const rate = latest.spr5WkAvg;
           const rateBadge = document.getElementById("kpiRunwayRate");
-          rateBadge.textContent = `${fmtDelta(rate, "M/wk", 2)}`;
-          if (rate < -0.05) {
-            rateBadge.className =
-              "text-[10px] tabular-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300";
-            const drawRate = Math.abs(rate);
-            const wks250 = Math.max(0, (latest.spr - SPR_STAT_MIN) / drawRate);
-            const wks170 = Math.max(0, (latest.spr - SPR_PHYS_MIN) / drawRate);
-            document.getElementById("kpiRunway250").textContent =
-              wks250 <= 0
-                ? "BREACHED"
-                : `${wks250.toFixed(1)}w (${addWeeksToDate(latest.date, wks250).slice(0, 7)})`;
-            document.getElementById("kpiRunway170").textContent =
-              wks170 <= 0
-                ? "BREACHED"
-                : `${wks170.toFixed(1)}w (${addWeeksToDate(latest.date, wks170).slice(0, 7)})`;
-          } else {
-            rateBadge.className =
-              "text-[10px] tabular-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300";
-            document.getElementById("kpiRunway250").textContent =
-              "Not drawing down";
-            document.getElementById("kpiRunway170").textContent =
-              "Not drawing down";
+          rateBadge.textContent = fmtDelta(rate, "M/wk", 3);
+          rateBadge.className = "text-[10px] tabular-mono " +
+            (rate < 0 ? "text-rose-300" : "text-emerald-300");
+          function runway(target) {
+            if (latest.spr <= target) return "Reached";
+            if (rate >= 0) return "Not drawing down";
+            const weeks = (latest.spr - target) / -rate;
+            return weeks > 520 ? ">10 years" :
+              `${weeks.toFixed(1)}w (${addWeeksToDate(latest.date, weeks).slice(0, 7)})`;
           }
+          document.getElementById("kpiRunway250").textContent = runway(SPR_UPPER_TARGET);
+          document.getElementById("kpiRunway170").textContent = runway(SPR_LOWER_TARGET);
 
           document.getElementById("kpiWtiVal").textContent =
             `$${latest.wti.toFixed(2)}`;
@@ -2401,14 +1954,14 @@ http.createServer(async (req, res) => {
           document.getElementById("kpiWtiWoW").textContent =
             `${fmtDelta(latest.wti - prev.wti, "", 2)} WoW`;
           document.getElementById("kpiBrentSpread").textContent =
-            `B-W: +$${latest.brentWtiSpread.toFixed(2)}`;
+            `B-W: $${latest.brentWtiSpread.toFixed(2)}`;
 
           document.getElementById("kpiGasVal").textContent =
             `$${latest.gas.us.toFixed(3)}`;
           document.getElementById("kpiDieselVal").textContent =
             `$${latest.diesel.us.toFixed(3)}`;
           document.getElementById("kpiFuelSpread").textContent =
-            `D-G: +$${(latest.diesel.us - latest.gas.us).toFixed(2)}`;
+            `D-G: $${(latest.diesel.us - latest.gas.us).toFixed(2)}`;
           document.getElementById("kpiGasWoW").textContent =
             `${fmtDelta(latest.gas.us - prev.gas.us, "", 3)} WoW`;
           document.getElementById("kpiDieselWoW").textContent =
@@ -2467,9 +2020,9 @@ http.createServer(async (req, res) => {
           document.getElementById("inspDiesel").textContent =
             `$${row.diesel.us.toFixed(3)}`;
           document.getElementById("inspDos").textContent =
-            `${row.dosCrude.toFixed(0)}/${row.dosGas.toFixed(0)}/${row.dosDiesel.toFixed(0)}d`;
+            `${row.dosCrude.toFixed(0)}/${row.dosGas?.toFixed(0) ?? "--"}/${row.dosDiesel?.toFixed(0) ?? "--"}d`;
           document.getElementById("inspDemand").textContent =
-            `${row.totDemand4w.toFixed(1)}Mb/d`;
+            `${row.totDemand4w?.toFixed(1) ?? "--"}Mb/d`;
         }
 
         function updateRegionalSpreadBar() {
@@ -2524,7 +2077,7 @@ http.createServer(async (req, res) => {
           if (state.paddFocus === "all") {
             banner.innerHTML = `
             <span class="text-slate-300">Viewing multi-PADD retail comparison (${row.date}) — US Ref Util: <strong class="text-violet-300">${row.refUtil.toFixed(1)}%</strong></span>
-            <span class="text-slate-400">CA vs US Gas Spread: <strong class="text-rose-300">+$${(row.gas.ca - row.gas.us).toFixed(2)}/gal</strong> • CA vs US Diesel Spread: <strong class="text-rose-300">+$${(row.diesel.ca - row.diesel.us).toFixed(2)}/gal</strong></span>
+            <span class="text-slate-400">CA vs US Gas Spread: <strong class="text-rose-300">$${(row.gas.ca - row.gas.us).toFixed(2)}/gal</strong> • CA vs US Diesel Spread: <strong class="text-rose-300">$${(row.diesel.ca - row.diesel.us).toFixed(2)}/gal</strong></span>
           `;
             return;
           }
@@ -2549,20 +2102,10 @@ http.createServer(async (req, res) => {
         }
 
         function updateR2Readouts() {
-          const fuelKey = state.fuelMode === "diesel" ? "diesel" : "gas";
-          const r2GasSeries = computeRollingR2(
-            state.filteredData,
-            state.lagWeeks,
-            (r) => r.gas.us,
-            24,
-          );
-          const r2DieselSeries = computeRollingR2(
-            state.filteredData,
-            state.lagWeeks,
-            (r) => r.diesel.us,
-            24,
-          );
-          const idx = activeCursorIndex() ?? state.filteredData.length - 1;
+          const r2GasSeries = computeRollingR2(state.fullData, state.lagWeeks, r => r.gas.us, 24);
+          const r2DieselSeries = computeRollingR2(state.fullData, state.lagWeeks, r => r.diesel.us, 24);
+          const idx = state.fullData.length - state.filteredData.length +
+            (activeCursorIndex() ?? state.filteredData.length - 1);
 
           const gVal = r2GasSeries[idx];
           const dVal = r2DieselSeries[idx];
@@ -2587,20 +2130,12 @@ http.createServer(async (req, res) => {
             ALL: all.length,
           };
           const n = counts[state.range] || all.length;
+          const pinnedDate = state.filteredData[state.pinnedIndex]?.date;
           state.filteredData = all.slice(-n);
-          if (
-            state.hoveredIndex !== null &&
-            state.hoveredIndex >= state.filteredData.length
-          ) {
-            state.hoveredIndex = null;
-          }
-          if (
-            state.pinnedIndex !== null &&
-            state.pinnedIndex >= state.filteredData.length
-          ) {
-            state.pinnedIndex = null;
-            updatePinButton();
-          }
+          state.hoveredIndex = null;
+          const index = state.filteredData.findIndex(row => row.date === pinnedDate);
+          state.pinnedIndex = index < 0 ? null : index;
+          updatePinButton();
         }
 
         function buildAllCharts() {
@@ -2616,7 +2151,7 @@ http.createServer(async (req, res) => {
 
           Object.values(state.charts).forEach((ch) => ch && ch.destroy());
 
-          // --- CHART 1: Crude Stockpiles, 5Y Seasonal Band (Comm) & SPR Runway ---
+          // --- CHART 1: Crude Stockpiles, 52 weeks earlier (Comm) & SPR Runway ---
           const projLabels = [...labels];
           const sprSeries = data.map((d) => d.spr);
           const commSeries = data.map((d) => d.comm);
@@ -2626,7 +2161,7 @@ http.createServer(async (req, res) => {
           if (state.showProjection && data.length > 0) {
             const last = data[data.length - 1];
             const rate = last.spr5WkAvg;
-            if (rate < -0.05) {
+            if (rate < 0) {
               projSeries[data.length - 1] = last.spr;
               for (let w = 1; w <= 12; w++) {
                 projLabels.push(addWeeksToDate(last.date, w));
@@ -2634,66 +2169,25 @@ http.createServer(async (req, res) => {
                 commSeries.push(null);
                 combSeries.push(null);
                 projSeries.push(
-                  Math.max(150, +(last.spr + rate * w).toFixed(2)),
+                  Math.max(0, +(last.spr + rate * w).toFixed(2)),
                 );
               }
             }
           }
 
+          function priorLine(name, key, borderColor = "#a5b4fc") {
+            return {
+              label: name + " • 52 weeks earlier (M bbl)",
+              data: data.map(d => d.prior?.[key] ?? null),
+              borderColor,
+              borderDash: [4, 3],
+              borderWidth: 1.5,
+              pointRadius: 0,
+            };
+          }
           const c1Datasets = [];
           if (state.showSeasonalCrude) {
-            const sMax = data
-              .map((d) => d.sComm.max)
-              .concat(
-                new Array(Math.max(0, projLabels.length - data.length)).fill(
-                  null,
-                ),
-              );
-            const sMin = data
-              .map((d) => d.sComm.min)
-              .concat(
-                new Array(Math.max(0, projLabels.length - data.length)).fill(
-                  null,
-                ),
-              );
-            const sAvg = data
-              .map((d) => d.sComm.avg)
-              .concat(
-                new Array(Math.max(0, projLabels.length - data.length)).fill(
-                  null,
-                ),
-              );
-            c1Datasets.push(
-              {
-                label: "_hidden_comm_max",
-                data: sMax,
-                borderColor: "rgba(129, 140, 248, 0.25)",
-                backgroundColor: "rgba(99, 102, 241, 0.12)",
-                borderWidth: 1,
-                pointRadius: 0,
-                fill: "+1",
-                tension: 0.25,
-              },
-              {
-                label: "5Y Seasonal Band (Comm)",
-                data: sMin,
-                borderColor: "rgba(129, 140, 248, 0.25)",
-                borderWidth: 1,
-                pointRadius: 0,
-                fill: false,
-                tension: 0.25,
-              },
-              {
-                label: "5Y Seasonal Avg (Comm)",
-                data: sAvg,
-                borderColor: "rgba(165, 180, 252, 0.55)",
-                borderDash: [3, 3],
-                borderWidth: 1.2,
-                pointRadius: 0,
-                fill: false,
-                tension: 0.25,
-              },
-            );
+            c1Datasets.push(priorLine("Commercial", "comm"));
           }
 
           c1Datasets.push(
@@ -2735,7 +2229,7 @@ http.createServer(async (req, res) => {
 
           if (state.showProjection && projSeries.some((v) => v !== null)) {
             c1Datasets.push({
-              label: "5-Wk Linear SPR Runway",
+              label: "12-week projection at 5-week rate",
               data: projSeries,
               borderColor: "#fbbf24",
               borderDash: [5, 5],
@@ -2811,47 +2305,15 @@ http.createServer(async (req, res) => {
             },
           );
 
-          // --- CHART 3: Finished Product Stocks & Cushing + 5Y Seasonal Band ---
+          // --- CHART 3: Finished Product Stocks & Cushing + 52 weeks earlier ---
           const c3Datasets = [];
-          let seasonalKey =
-            state.prodMode === "diesel"
-              ? "sDist"
-              : state.prodMode === "cushing"
-                ? "sCushing"
-                : "sGas";
-
           if (state.showSeasonalProd) {
-            c3Datasets.push(
-              {
-                label: "_hidden_prod_max",
-                data: data.map((d) => d[seasonalKey].max),
-                borderColor: "rgba(129, 140, 248, 0.25)",
-                backgroundColor: "rgba(99, 102, 241, 0.12)",
-                borderWidth: 1,
-                pointRadius: 0,
-                fill: "+1",
-                tension: 0.25,
-              },
-              {
-                label: `5Y Seasonal Band (${seasonalKey.replace("s", "")})`,
-                data: data.map((d) => d[seasonalKey].min),
-                borderColor: "rgba(129, 140, 248, 0.25)",
-                borderWidth: 1,
-                pointRadius: 0,
-                fill: false,
-                tension: 0.25,
-              },
-              {
-                label: "5Y Seasonal Avg",
-                data: data.map((d) => d[seasonalKey].avg),
-                borderColor: "rgba(165, 180, 252, 0.55)",
-                borderDash: [3, 3],
-                borderWidth: 1.2,
-                pointRadius: 0,
-                fill: false,
-                tension: 0.25,
-              },
-            );
+            if (["both", "gas"].includes(state.prodMode))
+              c3Datasets.push(priorLine("Gasoline", "gasStocks", "#6ee7b7"));
+            if (["both", "diesel"].includes(state.prodMode))
+              c3Datasets.push(priorLine("Distillate", "distStocks", "#fda4af"));
+            if (state.prodMode === "cushing")
+              c3Datasets.push(priorLine("Cushing", "cushing"));
           }
 
           let rightProdTitle = null;
@@ -2934,7 +2396,7 @@ http.createServer(async (req, res) => {
             },
           );
 
-          // --- CHART 4: Crude Spot, Crack Spreads & Margins ---
+          // --- CHART 4: Crude Spot, Estimated Crack Spreads & Margins ---
           const c4Datasets = [];
           let c4RightTitle = null;
 
@@ -2962,7 +2424,7 @@ http.createServer(async (req, res) => {
                 yAxisID: "y",
               },
               {
-                label: "3:2:1 Crack Spread ($/bbl, Right)",
+                label: "Est. 3:2:1 Crack Spread ($/bbl, Right)",
                 data: data.map((d) => d.crack321),
                 borderColor: "#c084fc",
                 backgroundColor: "rgba(192, 132, 252, 0.12)",
@@ -2976,7 +2438,7 @@ http.createServer(async (req, res) => {
           } else if (state.spreadView === "cracks") {
             c4Datasets.push(
               {
-                label: "Gasoline Crack vs WTI ($/bbl)",
+                label: "Est. Gasoline Crack vs WTI ($/bbl)",
                 data: data.map((d) => d.gasCrack),
                 borderColor: "#10b981",
                 borderWidth: 2.1,
@@ -2986,7 +2448,7 @@ http.createServer(async (req, res) => {
                 yAxisID: "y",
               },
               {
-                label: "Diesel Crack vs WTI ($/bbl)",
+                label: "Est. Diesel Crack vs WTI ($/bbl)",
                 data: data.map((d) => d.dieselCrack),
                 borderColor: "#f43f5e",
                 borderWidth: 2.1,
@@ -2996,7 +2458,7 @@ http.createServer(async (req, res) => {
                 yAxisID: "y",
               },
               {
-                label: "3:2:1 Crack Spread ($/bbl)",
+                label: "Est. 3:2:1 Crack Spread ($/bbl)",
                 data: data.map((d) => d.crack321),
                 borderColor: "#c084fc",
                 borderDash: [4, 2],
@@ -3057,7 +2519,7 @@ http.createServer(async (req, res) => {
           if (state.dosMode === "dos") {
             c5Datasets.push(
               {
-                label: "Crude Days of Supply (Days)",
+                label: "Est. Crude Days of Supply (Days)",
                 data: data.map((d) => d.dosCrude),
                 borderColor: "#06b6d4",
                 borderWidth: 2.2,
@@ -3250,7 +2712,8 @@ http.createServer(async (req, res) => {
 
         function setData(rows, label, isManual = false) {
           state.fullData = enrichDataset(rows);
-          document.getElementById("dataSourceLabel").textContent = label;
+          document.getElementById("dataSourceLabel").textContent =
+            isStale(rows) ? "STALE • " + label : label;
           document
             .getElementById("quickRefreshBtn")
             .classList.toggle("hidden", !isManual);
@@ -3264,7 +2727,9 @@ http.createServer(async (req, res) => {
               `PUBLISHED EIA • WEEK ENDING ${publishedRows.at(-1).date}`,
             );
           } else {
-            setData(generateBaselineDataset(), "ILLUSTRATIVE BASELINE");
+            document.getElementById("dataSourceLabel").textContent =
+              "EIA SNAPSHOT UNAVAILABLE • Retry or use Live EIA API";
+            document.getElementById("revertBaselineBtn").disabled = true;
           }
         }
 
@@ -3315,6 +2780,9 @@ http.createServer(async (req, res) => {
             if (results.includes(null))
               throw new Error("One or more series failed");
             const rows = completeWeeks(results);
+            validateSnapshot(rows);
+            if (rows.at(-1).date < state.fullData.at(-1)?.date)
+              throw new Error("Live data is older than the current snapshot");
             setData(rows, `LIVE EIA • WEEK ENDING ${rows.at(-1).date}`, true);
             summary.textContent = `Loaded ${rows.length} complete weeks.`;
           } catch {
@@ -3339,11 +2807,11 @@ http.createServer(async (req, res) => {
             "Dist_Stocks_Mbbl",
             "WTI_USD",
             "Brent_USD",
-            "Gas_Crack",
-            "Diesel_Crack",
-            "Crack_321",
+            "Est_Gas_Crack",
+            "Est_Diesel_Crack",
+            "Est_Crack_321",
             "Brent_WTI_Spread",
-            "DOS_Crude",
+            "Est_DOS_Crude",
             "DOS_Gas",
             "DOS_Diesel",
             "Gas_Demand_4w",
@@ -3447,7 +2915,7 @@ http.createServer(async (req, res) => {
             });
           });
 
-          // Global 5Y seasonal band toggle
+          // Global Prior year toggle
           document
             .getElementById("globalSeasonalBtn")
             .addEventListener("click", () => {
@@ -3458,13 +2926,6 @@ http.createServer(async (req, res) => {
               document.getElementById("chkSeasonalProd").checked = next;
               buildAllCharts();
             });
-
-          const evBtn = document.getElementById("toggleEventsBtn");
-          evBtn.addEventListener("click", () => {
-            state.showEvents = !state.showEvents;
-            evBtn.classList.toggle("opacity-50", !state.showEvents);
-            Object.values(state.charts).forEach((ch) => ch && ch.draw());
-          });
 
           // Individual explainer toggles
           document.querySelectorAll(".explainer-toggle").forEach((btn) => {
@@ -3690,12 +3151,14 @@ http.createServer(async (req, res) => {
         window.addEventListener("DOMContentLoaded", async () => {
           try {
             const response = await fetch("./eia-weekly.json", {
-              signal: AbortSignal.timeout(5_000),
+              cache: "no-cache",
+              signal: AbortSignal.timeout(10_000),
             });
             const rows = response.ok ? await response.json() : null;
-            if (Array.isArray(rows)) publishedRows = rows;
+            validateSnapshot(rows);
+            publishedRows = rows;
           } catch {
-            // Keep the illustrative baseline if the static snapshot is unavailable.
+            // The unavailable state still allows a manual fetch.
           }
           const savedKey = localStorage.getItem("eia_api_key");
           const savedUrl = localStorage.getItem("eia_base_url");

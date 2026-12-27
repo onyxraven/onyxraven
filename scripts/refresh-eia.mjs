@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { EIA_SERIES, completeWeeks, fetchSeries } from '../links/public/pages/eia-weekly.mjs';
+import { EIA_SERIES, completeWeeks, fetchSeries, validateSnapshot, isStale } from '../links/public/pages/eia-weekly.mjs';
 import { requestEiaWithCurl } from './eia-curl.mjs';
 
 const apiKey = process.env.EIA_API_KEY?.trim();
@@ -10,6 +10,8 @@ for (const series of EIA_SERIES) {
   seriesRows.push([series, await fetchSeries(series.id, apiKey, undefined, requestEiaWithCurl)]);
 }
 const rows = completeWeeks(seriesRows);
+validateSnapshot(rows);
+if (isStale(rows)) throw new Error(`Latest complete EIA week is stale: ${rows.at(-1).date}`);
 const snapshot = new URL('../links/public/pages/eia-weekly.json', import.meta.url);
 const previous = JSON.parse(await readFile(snapshot, 'utf8'));
 if (previous.length && (rows.length < previous.length || rows.at(-1).date < previous.at(-1).date)) {

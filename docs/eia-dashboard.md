@@ -15,8 +15,12 @@ and retail prices are weekly but do not all arrive on the same day. It opens
 or updates one PR when the snapshot differs from `main`; otherwise there is
 no new PR. Each observation is grouped by week ending Friday, and a week
 is only included once all series report. API failures do not overwrite the
-snapshot. Until the first data PR is merged, the page shows a baseline labeled
-illustrative.
+snapshot. The refresh requires 104 consecutive Fridays across all 27 feeds
+and runs the tests before opening a PR. It fails if the newest complete week
+is at least 15 days old. The page flags stale snapshots and reports unavailable
+or malformed data. Dashed comparisons use observations 52 weeks earlier.
+The SPR reference levels, crude cover and crack spread estimates are scenarios
+or calculations. They are separate from the reported stock and price series.
 
 Only the dashboard, public EIA series code, and numeric snapshot are served
 from `links/public/pages/`. The fetch script is in `scripts/`, and the key is
