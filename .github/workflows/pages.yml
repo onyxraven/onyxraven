@@ -8,6 +8,7 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  workflow_call:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -29,6 +30,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # A refresh can have pushed a newer commit since this run started.
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
       - name: Setup Node
         uses: actions/setup-node@v7
         with:

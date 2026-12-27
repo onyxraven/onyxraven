@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
 import { test } from 'node:test';
-import { EIA_SERIES, completeWeeks, fetchSeries, validateSnapshot, isStale } from '../links/public/pages/eia-weekly.mjs';
+import { completeWeeks, fetchSeries } from './eia-series.mjs';
+import { EIA_SERIES, validateSnapshot, isStale } from '../links/public/pages/eia-weekly.mjs';
 import { requestEiaWithCurl } from './eia-curl.mjs';
 
 const stocks = EIA_SERIES.find(series => series.target === 'comm');

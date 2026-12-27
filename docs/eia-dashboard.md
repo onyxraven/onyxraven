@@ -1,26 +1,31 @@
 # EIA dashboard publishing
 
-1. Get an [EIA API key](https://www.eia.gov/opendata/register.php). In this
-   repository, go to **Settings → Secrets and variables → Actions** and add
-   the repository secret `EIA_API_KEY`.
-2. Under **Settings → Actions → General → Workflow permissions**, enable
-   **Allow GitHub Actions to create and approve pull requests**. The workflow
-   creates PRs but does not approve or merge them.
-3. Once the workflow is on `main`, run **Refresh EIA dashboard data** from the
-   Actions tab to test it. Review and merge the resulting data PR to publish
-   it through the existing GitHub Pages workflow.
+The dashboard reads `links/public/pages/eia-weekly.json` on page load.
+**Data & Updates → Reload published data** checks that file again.
+Visitors need no API key. A failed reload leaves the current charts in place.
 
-The workflow runs daily at 21:37 UTC because petroleum stocks, spot prices,
-and retail prices are weekly but do not all arrive on the same day. It opens
-or updates one PR when the snapshot differs from `main`; otherwise there is
-no new PR. Each observation is grouped by week ending Friday, and a week
-is only included once all series report. API failures do not overwrite the
-snapshot. The refresh requires 104 consecutive Fridays across all 27 feeds
-and runs the tests before opening a PR. It fails if the newest complete week
-is at least 15 days old. The page flags stale snapshots and reports unavailable
-or malformed data. Dashed comparisons use observations 52 weeks earlier.
-The SPR reference levels, crude cover and crack spread estimates are scenarios
-or calculations. They are separate from the reported stock and price series.
+## Automated updates
+
+Store an [EIA API key](https://www.eia.gov/opendata/register.php) as the
+`EIA_API_KEY` repository Actions secret. The refresh job needs permission to
+push the snapshot to `main`. The Pages deployment uses the existing
+`github-pages` environment.
+
+**Refresh EIA dashboard data** is scheduled daily at 21:37 UTC. It aligns
+Monday retail reports with Friday stocks and weekly spot prices. Only weeks
+with all 27 series are included. The job checks for 104 consecutive Fridays,
+rejects data older than the previous snapshot or aged 15 days or more, and
+runs the tests before committing. API and validation failures leave the
+published file untouched.
+
+When the data changes, the job commits just the JSON to `main` and calls
+the Pages workflow directly. A scheduled run with no changes skips deployment.
+A concurrent push to `main` can cause a refresh push to fail safely. Rerun
+**Refresh EIA dashboard data** on `main` to retry. Manual runs redeploy even
+if the data is unchanged. If only deployment failed, **Deploy content to Pages**
+can also publish the current `main` without an EIA request.
+
+## Local checks
 
 Only the dashboard, public EIA series code, and numeric snapshot are served
 from `links/public/pages/`. The fetch script is in `scripts/`, and the key is
