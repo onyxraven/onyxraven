@@ -109,3 +109,29 @@ test('rejects truncated, misaligned and incomplete snapshots and detects stale d
   assert.equal(isStale(snapshot, last + 14 * 86400000), false);
   assert.equal(isStale(snapshot, last + 15 * 86400000), true);
 });
+
+test('retries a curl timeout and HTTP 503 for the affected series only', async t => {
+  const responses = [
+    { status: 28, stderr: 'test-secret' },
+    { status: 0, stdout: 'unavailable\n503' },
+    { status: 0, stdout: '{"response":{"data":[{"value":"42"}]}}\n200' }
+  ];
+  const mock = t.mock.method(childProcess, 'spawnSync', () => responses.shift());
+  const delays = [];
+  const request = url => requestEiaWithCurl(url, { sleep: ms => delays.push(ms) });
+  const rows = await fetchSeries(stocks.id, 'test-secret', undefined, request);
+  assert.deepEqual(rows, [{ value: '42' }]);
+  assert.deepEqual(delays, [2000, 4000]);
+  assert.equal(mock.mock.callCount(), 3);
+});
+
+test('bounds retries, reports safe timeout details and fails fast on 403', async t => {
+  const mock = t.mock.method(childProcess, 'spawnSync', () => ({ status: 28, stderr: 'test-secret' }));
+  const request = url => requestEiaWithCurl(url, { sleep: () => {} });
+  await assert.rejects(fetchSeries(stocks.id, 'test-secret', undefined, request),
+    { message: `${stocks.id}: curl timeout after 3 attempts` });
+  assert.equal(mock.mock.callCount(), 3);
+  mock.mock.mockImplementation(() => ({ status: 0, stdout: '{}\n403' }));
+  await assert.rejects(fetchSeries(stocks.id, 'test-secret', undefined, request), /HTTP 403/);
+  assert.equal(mock.mock.callCount(), 4);
+});

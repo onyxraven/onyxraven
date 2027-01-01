@@ -1,3 +1,5 @@
+import { CurlError } from './eia-curl.mjs';
+
 export async function fetchSeries(
   id,
   apiKey,
@@ -17,8 +19,10 @@ export async function fetchSeries(
       signal: AbortSignal.timeout(30_000),
       redirect: "error",
     });
-  } catch {
-    throw new Error(`${id}: request failed`);
+  } catch (error) {
+    // Arbitrary request errors may include a URL with the API key.
+    const reason = error instanceof CurlError ? error.message : "request failed";
+    throw new Error(`${id}: ${reason}`);
   }
   if (response.status === 403) {
     const body = await response.json().catch(() => undefined);
