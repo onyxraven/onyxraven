@@ -1,4 +1,14 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import { CurlError } from './eia-curl.mjs';
+
+export async function fetchSeriesBatch(seriesList, apiKey, request, { sleep = delay, random = Math.random } = {}) {
+  const results = [];
+  for (const series of seriesList) {
+    if (results.length) await sleep(500 + Math.floor(random() * 1000));
+    results.push([series, await fetchSeries(series.id, apiKey, undefined, request)]);
+  }
+  return results;
+}
 
 export async function fetchSeries(
   id,

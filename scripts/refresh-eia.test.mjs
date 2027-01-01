@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import childProcess from 'node:child_process';
 import { test } from 'node:test';
-import { completeWeeks, fetchSeries } from './eia-series.mjs';
+import { completeWeeks, fetchSeries, fetchSeriesBatch } from './eia-series.mjs';
 import { EIA_SERIES, validateSnapshot, isStale } from '../links/public/pages/eia-weekly.mjs';
 import { requestEiaWithCurl } from './eia-curl.mjs';
 
@@ -118,10 +118,10 @@ test('retries a curl timeout and HTTP 503 for the affected series only', async t
   ];
   const mock = t.mock.method(childProcess, 'spawnSync', () => responses.shift());
   const delays = [];
-  const request = url => requestEiaWithCurl(url, { sleep: ms => delays.push(ms) });
+  const request = url => requestEiaWithCurl(url, { sleep: ms => delays.push(ms), random: () => 0.5 });
   const rows = await fetchSeries(stocks.id, 'test-secret', undefined, request);
   assert.deepEqual(rows, [{ value: '42' }]);
-  assert.deepEqual(delays, [2000, 4000]);
+  assert.deepEqual(delays, [2500, 5000]);
   assert.equal(mock.mock.callCount(), 3);
 });
 
@@ -134,4 +134,19 @@ test('bounds retries, reports safe timeout details and fails fast on 403', async
   mock.mock.mockImplementation(() => ({ status: 0, stdout: '{}\n403' }));
   await assert.rejects(fetchSeries(stocks.id, 'test-secret', undefined, request), /HTTP 403/);
   assert.equal(mock.mock.callCount(), 4);
+});
+
+test('paces consecutive series with independent jitter and no initial or final wait', async () => {
+  const events = [];
+  const samples = [0, 0.9999];
+  const series = EIA_SERIES.slice(0, 3);
+  const request = async url => {
+    events.push(url.pathname.split('/').at(-1));
+    return Response.json({ response: { data: [{ value: '42' }] } });
+  };
+  await fetchSeriesBatch(series, 'test-secret', request, {
+    sleep: ms => events.push(ms),
+    random: () => samples.shift()
+  });
+  assert.deepEqual(events, [series[0].id, 500, series[1].id, 1499, series[2].id]);
 });

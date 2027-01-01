@@ -33,8 +33,9 @@ only passed to its Actions step. Serve `links/public/` over HTTP for a local
 preview; the browser loads a JavaScript module and a JSON asset.
 
 The workflow allows 30 minutes for the refresh. Each curl request has a
-90-second limit. Transient network failures and selected HTTP errors retry
-twice for the affected series. HTTP 403 fails immediately.
+90-second limit. The job pauses a random 0.5–1.5 seconds between series.
+Transient network failures and selected HTTP errors retry only the affected
+series after 2–3 seconds, then 4–6 seconds. HTTP 403 fails immediately.
 To test the same request locally
 with Node and curl installed, run `./scripts/check-eia-key.sh --curl`.
 The prompt does not echo your key, and the check does not update the snapshot.

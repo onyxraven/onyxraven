@@ -1,5 +1,4 @@
 import childProcess from 'node:child_process';
-
 import { setTimeout as delay } from 'node:timers/promises';
 
 export class CurlError extends Error {
@@ -31,7 +30,7 @@ function runCurl(url, writeOut, attempt = 1) {
 }
 
 // Retry only the current series. Each attempt gets a clean output buffer.
-export async function requestEiaWithCurl(url, { sleep = delay } = {}) {
+export async function requestEiaWithCurl(url, { sleep = delay, random = Math.random } = {}) {
   for (let attempt = 1; ; attempt++) {
     let reason;
     try {
@@ -43,7 +42,9 @@ export async function requestEiaWithCurl(url, { sleep = delay } = {}) {
           ![5, 6, 7, 16, 18, 28, 35, 52, 55, 56, 92].includes(error.code)) throw error;
       reason = error.message;
     }
-    const wait = 2000 * attempt;
+    // Exponential backoff with up to 50% jitter.
+    const base = 2000 * 2 ** (attempt - 1);
+    const wait = base + Math.floor(random() * base / 2);
     console.warn(`${url.pathname.split('/').at(-1)}: ${reason}, retrying in ${wait / 1000}s`);
     await sleep(wait);
   }
